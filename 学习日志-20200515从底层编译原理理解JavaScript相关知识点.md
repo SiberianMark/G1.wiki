@@ -211,7 +211,21 @@ Source Position Table (size = 0)
 
 # 问题question
 1. V8解释执行代码是一行一行还是大段？
-2. 全局作用域与全局执行上下文区别？
+2. **作用域**与**执行上下文**区别？
+答：从JavaScript编译执行的角度看，
+前者是在生成AST过程中静态生成的执行环境对象，用来存放定义的变量以及函数等数据，静态定义了这些数据的的访问范围，如全局作用域，函数作用域，块级作用域分别限定了自己范围内的变量范围，而各个作用域链则是根据规则组成的访问范围链，如js查找变量时从本身作用域一直查找到全局作用域的链顺序，闭包作用域链等；
+
+后者则是在中间代码解释执行过程中动态创建的环境对象，用户管理执行时数据访问范围，如执行上下文中的this指向，变量，闭包变量等，这意味这同一个函数每一次调用都会生成一个新的上下文
+ 2.1 上下文创建的流程
+（1）创建**作用域链**（Scope Chain）根据当前作用域与已有其他静态如全局作用域完成作用域链的构建。
+（2）创建**变量对象**（函数的形参、函数声明、变量声明(变量提升问题)）。[扩展](https://note.youdao.com/ynoteshare1/mobile.html?id=b5b8f60354ddf92609836ed299eb652e&type=note&from=groupmessage)
+（3）求”**this**“的值
+ 2.2 上下文管理方式（Javascript执行管理方式）执行上下文栈
+     每进入一个新的函数就创建一个新的执行上下文并压入栈
+     执行完代码后则出栈
+详细可参考：[JavaScript代码执行管理方式-执行上下文与执行上下文栈](https://note.youdao.com/ynoteshare1/mobile.html?id=7c09496a8145e6244e26fb5f9ab6208d&type=note&from=groupmessage)
+
+他们之前的关系可以简化理解为执行上下文从属于作用域的一个变量对象，一个作用域内可能有多个执行上下文（闭包），也可能只有一个
 
 # 参考
 1. [编译器和解释器：V8是如何执行一段JavaScript代码的？](https://time.geekbang.org/column/article/131887?utm_source=pinpaizhuanqu&utm_medium=geektime&utm_campaign=guanwang&utm_term=guanwang&utm_content=0511)
