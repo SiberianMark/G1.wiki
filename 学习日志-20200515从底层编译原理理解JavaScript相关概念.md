@@ -228,7 +228,8 @@ Source Position Table (size = 0)
      执行完代码后则出栈
 详细可参考：[JavaScript代码执行管理方式-执行上下文与执行上下文栈](https://note.youdao.com/ynoteshare1/mobile.html?id=7c09496a8145e6244e26fb5f9ab6208d&type=note&from=groupmessage)
 
-他们之前的关系可以简化理解为执行上下文从属于作用域的一个变量对象，一个作用域内可能有多个执行上下文（闭包），也可能只有一个
+他们之前的关系可以简化理解为作用域依附于与执行上下文，一个执行上下文内可能有多个作用域（全局，局部，块，闭包）并通过作用域链联系起来
+
 关于**闭包**可参考：[延迟解析：V8是如何实现闭包的？](https://time.geekbang.org/column/article/223168?utm_source=pinpaizhuanqu&utm_medium=geektime&utm_campaign=guanwang&utm_term=guanwang&utm_content=0511)
 
 # 参考
