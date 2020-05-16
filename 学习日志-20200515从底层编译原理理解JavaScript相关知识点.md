@@ -66,7 +66,114 @@ function aa(){
 ```
        3.1.2 
    3.2 语法分析分析语义parse
+```
+//AST
+{
+  "type": "Program",
+  "start": 0,
+  "end": 47,
+  "body": [
+    {
+      "type": "VariableDeclaration",
+      "start": 0,
+      "end": 10,
+      "declarations": [
+        {
+          "type": "VariableDeclarator",
+          "start": 4,
+          "end": 9,
+          "id": {
+            "type": "Identifier",
+            "start": 4,
+            "end": 5,
+            "name": "a"
+          },
+          "init": {
+            "type": "Literal",
+            "start": 8,
+            "end": 9,
+            "value": 1,
+            "raw": "1"
+          }
+        }
+      ],
+      "kind": "let"
+    },
+    {
+      "type": "FunctionDeclaration",
+      "start": 11,
+      "end": 47,
+      "id": {
+        "type": "Identifier",
+        "start": 20,
+        "end": 22,
+        "name": "aa"
+      },
+      "expression": false,
+      "generator": false,
+      "async": false,
+      "params": [],
+      "body": {
+        "type": "BlockStatement",
+        "start": 24,
+        "end": 47,
+        "body": [
+          {
+            "type": "ExpressionStatement",
+            "start": 30,
+            "end": 45,
+            "expression": {
+              "type": "CallExpression",
+              "start": 30,
+              "end": 44,
+              "callee": {
+                "type": "MemberExpression",
+                "start": 30,
+                "end": 41,
+                "object": {
+                  "type": "Identifier",
+                  "start": 30,
+                  "end": 37,
+                  "name": "console"
+                },
+                "property": {
+                  "type": "Identifier",
+                  "start": 38,
+                  "end": 41,
+                  "name": "log"
+                },
+                "computed": false
+              },
+              "arguments": [
+                {
+                  "type": "Identifier",
+                  "start": 42,
+                  "end": 43,
+                  "name": "a"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "sourceType": "module"
+}
+```
    3.3 生成相关作用域存放相关变量
+```
+
+Global scope:
+global { // (0x7fd974022048) (0, 24)
+  // will be compiled
+  // 1 stack slots
+  // temporary vars:
+  TEMPORARY .result;  // (0x7fd9740223c8) local[0]
+  // local vars:
+  VAR a;  // (0x7fd974022298)
+}
+```
 4. AST交付编译器Ignition编译生成字节码(平台无关的中间代码，中间做了很多优化)
 5. Ignition通过TurborFan优化编译器检查是否有热点代码，无解释成机器语言执行，有则直接读取热点机器码执行
 6. Ignition执行过程中会有个监控器监控解释执行过程，如符合热点代码规则会提取交付TurboFan编译器优化并直接生成缓存二进制代码，用于Ignition执行时优化执行速度
