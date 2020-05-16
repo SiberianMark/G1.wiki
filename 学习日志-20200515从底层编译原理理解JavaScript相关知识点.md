@@ -22,6 +22,7 @@ function aa(){
 }
 ```
 ##### V8 执行流程图
+![引用jikenbang](https://static001.geekbang.org/resource/image/8a/54/8a34ae8c1a7a0f87e19b1384a025e354.jpg)引用自_jikebang_
 1. v8启动，初始化执行环境(堆和栈控件，全局作用域，全局执行上下文，事件循环系统，其他如内置对象，函数库等)
 2. 读取一段js代码获取一个js文件
 3. 交付AST解析器解析生成AST（[v8自研解析器区别于esprima扩展](https://msd.misuland.com/pd/4146263708462486656)）
