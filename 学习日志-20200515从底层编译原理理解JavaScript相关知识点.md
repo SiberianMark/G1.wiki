@@ -24,10 +24,62 @@ function aa(){
 ##### V8 执行流程图
 1. v8启动，初始化执行环境(堆和栈控件，全局作用域，全局执行上下文，事件循环系统，其他如内置对象，函数库等)
 2. 读取一段js代码获取一个js文件
-3. 
+3. 交付AST解析器解析生成AST（[v8自研解析器区别于esprima扩展](https://msd.misuland.com/pd/4146263708462486656)）
+   3.1 词法分析分词tokenize
+       3.1.1 分词将代码分割成语法单元数组（tokens）
+```
+[
+    {
+        "type": "Keyword",
+        "value": "let",
+        "range": [
+            0,
+            3
+        ]
+    },
+    {
+        "type": "Identifier",
+        "value": "a",
+        "range": [
+            4,
+            5
+        ]
+    },
+    {
+        "type": "Punctuator",
+        "value": "=",
+        "range": [
+            7,
+            8
+        ]
+    },
+    {
+        "type": "Numeric",
+        "value": "1",
+        "range": [
+            10,
+            11
+        ]
+    },
+    ...
+]
+```
+       3.1.2 
+   3.2 语法分析分析语义parse
+   3.3 生成相关作用域存放相关变量
+4. AST交付编译器Ignition编译生成字节码(平台无关的中间代码，中间做了很多优化)
+5. Ignition通过TurborFan优化编译器检查是否有热点代码，无解释成机器语言执行，有则直接读取热点机器码执行
+6. Ignition执行过程中会有个监控器监控解释执行过程，如符合热点代码规则会提取交付TurboFan编译器优化并直接生成缓存二进制代码，用于Ignition执行时优化执行速度
+
 # 
 
 
 # 问题question
 1. V8解释执行代码是一行一行还是大段？
 2. 全局作用域与全局执行上下文区别？
+
+# 参考
+1. [编译器和解释器：V8是如何执行一段JavaScript代码的？](https://time.geekbang.org/column/article/131887?utm_source=pinpaizhuanqu&utm_medium=geektime&utm_campaign=guanwang&utm_term=guanwang&utm_content=0511)
+2. [V8是如何执行一段JavaScript代码的？](https://time.geekbang.org/column/article/211682?utm_source=pinpaizhuanqu&utm_medium=geektime&utm_campaign=guanwang&utm_term=guanwang&utm_content=0511)
+3.[JavaScript 引擎 V8 执行流程概述](https://www.cnblogs.com/vivotech/p/12029523.html)
+4.[平庸前端码农之蜕变 — AST](https://juejin.im/post/5bfc21d2e51d4544313df666)
